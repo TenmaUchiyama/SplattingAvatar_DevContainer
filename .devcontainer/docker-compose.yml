@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  dev:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: ["gpu", "utility", "compute"]
+
+    volumes:
+      - ..:/workspace
+      - ../data:/data
+
+    shm_size: "16gb"
+    stdin_open: true
+    tty: true
